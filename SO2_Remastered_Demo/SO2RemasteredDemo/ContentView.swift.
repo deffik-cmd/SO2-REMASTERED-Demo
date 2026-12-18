@@ -1,0 +1,207 @@
+import SwiftUI
+
+@main
+struct SO2RemasteredDemoApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .preferredColorScheme(.dark)
+        }
+    }
+}
+
+struct ContentView: View {
+    @State private var demoAim = false
+    @State private var demoVision = false
+    @State private var selectedTab = 0
+    @State private var selectedSkin = "Neon Rider"
+
+    private let red = Color(red: 0.95, green: 0.12, blue: 0.18)
+    private let skins = [
+        ("Neon Rider", "A bright futuristic demo skin", "🔴"),
+        ("Frostbite", "Cool blue style preview", "❄️"),
+        ("Gold Rush", "Golden finish preview", "✨"),
+        ("Violet Storm", "Purple themed preview", "🟣")
+    ]
+
+    var body: some View {
+        ZStack {
+            Color(red: 0.045, green: 0.05, blue: 0.065).ignoresSafeArea()
+            VStack(spacing: 0) {
+                header
+                HStack(spacing: 10) {
+                    tabButton("FEATURES", index: 0)
+                    tabButton("SKINS", index: 1)
+                }
+                .padding(.horizontal, 18)
+                .padding(.top, 18)
+
+                if selectedTab == 0 {
+                    features
+                } else {
+                    skinList
+                }
+                Spacer(minLength: 12)
+                Text("UNOFFICIAL DEMO • NOT CONNECTED TO STANDOFF 2")
+                    .font(.system(size: 9, weight: .semibold, design: .rounded))
+                    .tracking(1.1)
+                    .foregroundStyle(.white.opacity(0.35))
+                    .padding(.bottom, 12)
+            }
+        }
+        .tint(red)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("SO2")
+                        .font(.system(size: 34, weight: .black, design: .rounded))
+                        .foregroundStyle(.white)
+                    Text("REMASTERED 1.2")
+                        .font(.system(size: 12, weight: .heavy, design: .rounded))
+                        .tracking(2.2)
+                        .foregroundStyle(red)
+                }
+                Spacer()
+                Image(systemName: "gamecontroller.fill")
+                    .font(.system(size: 27, weight: .bold))
+                    .foregroundStyle(red)
+                    .padding(15)
+                    .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 15))
+            }
+            Text("CONTROL PANEL • VISUAL DEMO")
+                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .tracking(1.4)
+                .foregroundStyle(.white.opacity(0.45))
+        }
+        .padding(.horizontal, 22)
+        .padding(.top, 22)
+        .padding(.bottom, 18)
+        .background(
+            LinearGradient(colors: [red.opacity(0.22), .clear],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        )
+    }
+
+    private var features: some View {
+        VStack(spacing: 13) {
+            featureCard(
+                title: "AIMBOT",
+                subtitle: "Aim assistance toggle preview",
+                icon: "scope",
+                isOn: $demoAim
+            )
+            featureCard(
+                title: "WALLHACK",
+                subtitle: "Visual mode toggle preview",
+                icon: "eye",
+                isOn: $demoVision
+            )
+            HStack(spacing: 12) {
+                Image(systemName: "info.circle.fill")
+                    .foregroundStyle(red)
+                Text("These switches only change this demo screen. They do not affect the game.")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.65))
+                Spacer(minLength: 0)
+            }
+            .padding(15)
+            .background(.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
+            .padding(.top, 3)
+        }
+        .padding(.horizontal, 18)
+        .padding(.top, 20)
+    }
+
+    private var skinList: some View {
+        VStack(spacing: 12) {
+            ForEach(skins, id: \.0) { skin in
+                Button {
+                    selectedSkin = skin.0
+                } label: {
+                    HStack(spacing: 14) {
+                        Text(skin.2)
+                            .font(.system(size: 27))
+                            .frame(width: 54, height: 54)
+                            .background(red.opacity(0.12), in: RoundedRectangle(cornerRadius: 13))
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(skin.0)
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundStyle(.white)
+                            Text(skin.1)
+                                .font(.system(size: 11))
+                                .foregroundStyle(.white.opacity(0.48))
+                        }
+                        Spacer()
+                        if selectedSkin == skin.0 {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundStyle(red)
+                                .font(.system(size: 20))
+                        } else {
+                            Image(systemName: "circle")
+                                .foregroundStyle(.white.opacity(0.25))
+                        }
+                    }
+                    .padding(13)
+                    .background(.white.opacity(selectedSkin == skin.0 ? 0.10 : 0.045),
+                                in: RoundedRectangle(cornerRadius: 16))
+                    .overlay(RoundedRectangle(cornerRadius: 16)
+                        .stroke(selectedSkin == skin.0 ? red.opacity(0.75) : .white.opacity(0.06), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+            }
+            Text("Selected preview: \(selectedSkin)")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(red)
+                .padding(.top, 5)
+        }
+        .padding(.horizontal, 18)
+        .padding(.top, 20)
+    }
+
+    private func featureCard(title: String, subtitle: String, icon: String,
+                             isOn: Binding<Bool>) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(red)
+                .frame(width: 50, height: 50)
+                .background(red.opacity(0.12), in: RoundedRectangle(cornerRadius: 13))
+            VStack(alignment: .leading, spacing: 5) {
+                Text(title)
+                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .tracking(1)
+                    .foregroundStyle(.white)
+                Text(subtitle)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.48))
+            }
+            Spacer()
+            Toggle(title, isOn: isOn)
+                .labelsHidden()
+                .tint(red)
+                .scaleEffect(0.9)
+        }
+        .padding(15)
+        .background(.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 17))
+        .overlay(RoundedRectangle(cornerRadius: 17).stroke(.white.opacity(0.07), lineWidth: 1))
+    }
+
+    private func tabButton(_ title: String, index: Int) -> some View {
+        Button {
+            selectedTab = index
+        } label: {
+            Text(title)
+                .font(.system(size: 11, weight: .black, design: .rounded))
+                .tracking(1.2)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 13)
+                .foregroundStyle(selectedTab == index ? .white : .white.opacity(0.42))
+                .background(selectedTab == index ? red : .white.opacity(0.045),
+                            in: RoundedRectangle(cornerRadius: 11))
+        }
+        .buttonStyle(.plain)
+    }
+}
