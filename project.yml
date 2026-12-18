@@ -1,0 +1,16 @@
+name: SO2RemasteredDemo
+
+options:
+  bundleIdPrefix: com.demo
+
+targets:
+  SO2RemasteredDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - SO2_Remastered_Demo/SO2RemasteredDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.demo.SO2RemasteredDemo
+        SWIFT_VERSION: 5.0
